@@ -1,0 +1,171 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+content:
+  - name: site-content
+    label: Site Content
+    type: file
+    path: _data/site.yml
+    fields:
+      - name: school_name
+        type: string
+      - name: tagline
+        type: string
+      - name: seo_title
+        type: string
+      - name: seo_description
+        type: text
+      - name: main_phone
+        type: string
+      - name: main_whatsapp
+        type: string
+      - name: instagram
+        type: string
+      - name: timings
+        type: string
+      - name: announcement
+        type: string
+      - name: hero
+        type: object
+        fields:
+          - name: badge
+            type: string
+          - name: heading_line1
+            type: string
+          - name: heading_line2
+            type: string
+          - name: text
+            type: text
+          - name: image
+            type: image
+          - name: rating
+            type: string
+          - name: reviews
+            type: string
+      - name: about
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: paragraph1
+            type: text
+          - name: paragraph2
+            type: text
+          - name: image
+            type: image
+          - name: highlights
+            type: string
+            list: true
+      - name: stats
+        type: object
+        list: true
+        fields:
+          - name: number
+            type: string
+          - name: label
+            type: string
+      - name: course
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: name
+            type: string
+          - name: fee
+            type: string
+          - name: details
+            type: object
+            list: true
+            fields:
+              - name: label
+                type: string
+              - name: value
+                type: string
+          - name: week
+            type: object
+            list: true
+            fields:
+              - name: day
+                type: string
+              - name: text
+                type: text
+          - name: timing_text
+            type: text
+      - name: learn
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: items
+            type: object
+            list: true
+            fields:
+              - name: icon
+                type: string
+              - name: title
+                type: string
+              - name: text
+                type: text
+      - name: cars
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: note
+            type: text
+          - name: items
+            type: object
+            list: true
+            fields:
+              - name: name
+                type: string
+              - name: text
+                type: text
+              - name: image
+                type: image
+      - name: gallery
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: photos
+            type: object
+            list: true
+            fields:
+              - name: image
+                type: image
+              - name: caption
+                type: string
+      - name: branches
+        type: object
+        list: true
+        fields:
+          - name: name
+            type: string
+          - name: address
+            type: text
+          - name: instructor
+            type: string
+          - name: phone
+            type: string
+          - name: rating
+            type: string
+          - name: map_search
+            type: string
+          - name: directions_link
+            type: string
+      - name: faq
+        type: object
+        list: true
+        fields:
+          - name: question
+            type: string
+          - name: answer
+            type: text
+      - name: contact
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: text
+            type: text
