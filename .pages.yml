@@ -169,3 +169,60 @@ content:
             type: string
           - name: text
             type: text
+  - name: about-data
+    label: About Data
+    type: file
+    path: _data/about.yml
+    fields:
+      - name: heading
+        type: string
+      - name: paragraph1
+        type: text
+      - name: paragraph2
+        type: text
+      - name: image
+        type: image
+      - name: highlights
+        type: string
+        list: true
+      - name: stats
+        type: object
+        list: true
+        fields:
+          - name: number
+            type: string
+          - name: label
+            type: string
+  - name: course-data
+    label: Course Data
+    type: file
+    path: _data/course.yml
+    fields:
+      - name: heading
+        type: string
+      - name: name
+        type: string
+      - name: original_fee
+        type: string
+      - name: fee
+        type: string
+      - name: offer_text
+        type: string
+      - name: details
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: value
+            type: string
+      - name: week
+        type: object
+        list: true
+        fields:
+          - name: day
+            type: string
+          - name: text
+            type: text
+      - name: timing_text
+        type: text
