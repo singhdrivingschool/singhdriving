@@ -1,228 +1,178 @@
+# Pages CMS editor. Each entry below = one section of the website, in the same order as on the page.
 media:
   input: assets/uploads
   output: /assets/uploads
+
 content:
-  - name: site-content
-    label: Site Content
+  - name: banner
+    label: 1. Top banner & price
+    icon: Home01
     type: file
-    path: _data/site.yml
+    path: _data/banner.yml
     fields:
-      - name: school_name
-        type: string
-      - name: tagline
-        type: string
-      - name: seo_title
-        type: string
-      - name: seo_description
-        type: text
-      - name: main_phone
-        type: string
-      - name: main_whatsapp
-        type: string
-      - name: instagram
-        type: string
-      - name: timings
-        type: string
-      - name: announcement
-        type: string
-      - name: hero
-        type: object
-        fields:
-          - name: badge
-            type: string
-          - name: heading_line1
-            type: string
-          - name: heading_line2
-            type: string
-          - name: text
-            type: text
-          - name: image
-            type: image
-          - name: rating
-            type: string
-          - name: reviews
-            type: string
-      - name: about
-        type: object
-        fields:
-          - name: heading
-            type: string
-          - name: paragraph1
-            type: text
-          - name: paragraph2
-            type: text
-          - name: image
-            type: image
-          - name: highlights
-            type: string
-            list: true
-      - name: stats
-        type: object
-        list: true
-        fields:
-          - name: number
-            type: string
-          - name: label
-            type: string
-      - name: course
-        type: object
-        fields:
-          - name: heading
-            type: string
-          - name: name
-            type: string
-          - name: fee
-            type: string
-          - name: details
-            type: object
-            list: true
-            fields:
-              - name: label
-                type: string
-              - name: value
-                type: string
-          - name: week
-            type: object
-            list: true
-            fields:
-              - name: day
-                type: string
-              - name: text
-                type: text
-          - name: timing_text
-            type: text
-      - name: learn
-        type: object
-        fields:
-          - name: heading
-            type: string
-          - name: items
-            type: object
-            list: true
-            fields:
-              - name: icon
-                type: string
-              - name: title
-                type: string
-              - name: text
-                type: text
-      - name: cars
-        type: object
-        fields:
-          - name: heading
-            type: string
-          - name: note
-            type: text
-          - name: items
-            type: object
-            list: true
-            fields:
-              - name: name
-                type: string
-              - name: text
-                type: text
-              - name: image
-                type: image
-      - name: gallery
-        type: object
-        fields:
-          - name: heading
-            type: string
-          - name: photos
-            type: object
-            list: true
-            fields:
-              - name: image
-                type: image
-              - name: caption
-                type: string
-      - name: branches
-        type: object
-        list: true
-        fields:
-          - name: name
-            type: string
-          - name: address
-            type: text
-          - name: instructor
-            type: string
-          - name: phone
-            type: string
-          - name: rating
-            type: string
-          - name: map_search
-            type: string
-          - name: directions_link
-            type: string
-      - name: faq
-        type: object
-        list: true
-        fields:
-          - name: question
-            type: string
-          - name: answer
-            type: text
-      - name: contact
-        type: object
-        fields:
-          - name: heading
-            type: string
-          - name: text
-            type: text
-  - name: about-data
-    label: About Data
+      - { name: badge, label: Small black label above the heading, type: string }
+      - { name: heading_line1, label: Big heading – line 1 (black), type: string }
+      - { name: heading_line2, label: Big heading – line 2 (red), type: string }
+      - { name: text, label: Short intro under the heading, type: text }
+      - { name: image, label: Main photo (right side), type: image, descriptiQon: "Tip: a landscape photo of your car works best." }
+      - { name: show_price_tag, label: Show the red price tag on the photo, type: boolean, description: "Switch on to show the 3 fields below on the banner photo." }
+      - { name: price_label, label: Red price tag – top line, type: string, description: "Small text, e.g. Full course fee" }
+      - { name: price, label: Red price tag – price, type: string, description: "e.g. ₹4500" }
+      - { name: price_note, label: Red price tag – bottom line, type: string, description: "e.g. 3 weeks · 120 km" }
+      - { name: rating, label: Google rating shown under the buttons, type: string, description: "e.g. 4.9" }
+      - { name: reviews, label: Number of Google reviews, type: string, description: "e.g. 2,500+" }
+
+  - name: about
+    label: 2. About us
+    icon: UserGroup
     type: file
     path: _data/about.yml
     fields:
-      - name: heading
-        type: string
-      - name: paragraph1
-        type: text
-      - name: paragraph2
-        type: text
-      - name: image
-        type: image
-      - name: highlights
-        type: string
-        list: true
+      - { name: heading, label: Heading, type: string }
+      - { name: paragraph1, label: First paragraph, type: text }
+      - { name: paragraph2, label: Second paragraph, type: text }
+      - { name: image, label: Photo, type: image }
+      - { name: highlights, label: Tick-mark points, type: string, list: true }
       - name: stats
+        label: Numbers strip (black band)
         type: object
-        list: true
+        list: { collapsible: { collapsed: true, summary: "{number} {label}" } }
         fields:
-          - name: number
-            type: string
-          - name: label
-            type: string
-  - name: course-data
-    label: Course Data
+          - { name: number, label: Big number, type: string }
+          - { name: label, label: Text under the number, type: string }
+
+  - name: course
+    label: 3. Course & fees
+    icon: Book02
     type: file
     path: _data/course.yml
     fields:
-      - name: heading
-        type: string
-      - name: name
-        type: string
-      - name: original_fee
-        type: string
-      - name: fee
-        type: string
-      - name: offer_text
-        type: string
+      - { name: heading, label: Section heading, type: string }
+      - { name: name, label: Course name, type: string }
+      - { name: original_fee, label: Old price (shown crossed out), type: string, description: "Numbers only, e.g. 5000. Leave empty to show no discount." }
+      - { name: fee, label: Fee (current price), type: string, description: "Numbers only, e.g. 4500. ₹ is added automatically." }
+      - { name: offer_text, label: Small offer note under the price, type: string, description: "e.g. Limited period offer. Leave empty to hide." }
       - name: details
+        label: Course details (list in the white box)
         type: object
-        list: true
+        list: { collapsible: { collapsed: true, summary: "{label}: {value}" } }
         fields:
-          - name: label
-            type: string
-          - name: value
-            type: string
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
       - name: week
+        label: Weekly schedule (black box)
         type: object
-        list: true
+        list: { collapsible: { collapsed: true, summary: "{day}" } }
         fields:
-          - name: day
-            type: string
-          - name: text
-            type: text
-      - name: timing_text
-        type: text
+          - { name: day, label: Day(s), type: string }
+          - { name: text, label: What happens, type: text }
+      - { name: timing_text, label: Note in the yellow timing box, type: string }
+
+  - name: learn
+    label: 4. What you'll learn
+    icon: CheckList
+    type: file
+    path: _data/learn.yml
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - name: items
+        label: Topics
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{icon} {title}" } }
+        fields:
+          - { name: icon, label: Emoji icon, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Description, type: text }
+
+  - name: cars
+    label: 5. Our cars
+    icon: Car01
+    type: file
+    path: _data/cars.yml
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - name: items
+        label: Cars
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, label: Car name, type: string }
+          - { name: text, label: Short description, type: string }
+          - { name: image, label: Photo, type: image, description: "Landscape photo works best." }
+      - { name: note, label: Note under the cars, type: string }
+
+  - name: gallery
+    label: 6. Photo gallery
+    icon: Image01
+    type: file
+    path: _data/gallery.yml
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - name: photos
+        label: Photos (visitors scroll through them with arrows)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{index}. {caption}" } }
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: caption, label: Caption (optional), type: string }
+
+  - name: branches
+    label: 7. Branches & maps
+    icon: Location01
+    type: file
+    path: _data/branches.yml
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - name: list
+        label: Branches
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, label: Branch name, type: string }
+          - { name: address, label: Address, type: text }
+          - { name: instructor, label: Instructor, type: string }
+          - { name: phone, label: Phone number, type: string, description: "10 digits, e.g. 98721 86831. Also used for Call and WhatsApp buttons." }
+          - { name: rating, label: Rating text, type: string }
+          - { name: directions_link, label: Google Maps link (Get Directions button), type: string }
+          - { name: map_search, label: "Map: what to search on Google Maps", type: string, description: "Usually the school name + address. Only change if the map shows the wrong place." }
+
+  - name: faq
+    label: 8. FAQ
+    icon: HelpCircle
+    type: file
+    path: _data/faq.yml
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - name: questions
+        label: Questions
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{question}" } }
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: answer, label: Answer, type: text }
+
+  - name: contact
+    label: 9. Contact & notice bar
+    icon: Call
+    type: file
+    path: _data/contact.yml
+    fields:
+      - { name: announcement, label: Notice bar at the very top, type: string, description: "e.g. Closed on 26 January. Leave empty to hide it." }
+      - { name: main_phone, label: Main phone number (Call buttons), type: string }
+      - { name: main_whatsapp, label: Main WhatsApp number, type: string, description: "91 + 10 digits, no spaces, e.g. 919872186831" }
+      - { name: timings, label: Opening hours, type: string }
+      - { name: instagram, label: Instagram username, type: string }
+      - { name: youtube, label: YouTube channel link, type: string, description: "Full link, e.g. https://www.youtube.com/@singhdrivingschool. Leave empty until the channel is ready (the icon still shows)." }
+      - { name: form_heading, label: Booking section heading, type: string }
+      - { name: form_text, label: Booking section text, type: text }
+      - { name: school_name, label: School name, type: string }
+      - { name: tagline, label: Tagline (footer), type: string }
+
+  - name: seo
+    label: 10. Google search
+    icon: Search01
+    type: file
+    path: _data/seo.yml
+    fields:
+      - { name: title, label: Title shown in Google results, type: string }
+      - { name: description, label: Description shown in Google results, type: text }
